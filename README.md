@@ -1,0 +1,92 @@
+# Document Parsing & Retrieval Agent Pipeline
+
+This project implements a two-agent system designed to parse unstructured documents (such as PDFs), break them into meaningful chunks, generate embeddings, and retrieve relevant information using vector search. It uses Gemini LLM for understanding page content and ChromaDB for retrieval.
+
+## Overview
+
+The pipeline processes documents in two main phases:
+
+1. Document Parsing & Chunk Generation
+
+The first agent reads each page of the PDF, extracts text and images, identifies components like tables/figures, and produces concise summaries using Gemini.
+
+2. Vector Search & Question Answering
+
+The second agent converts the summarized chunks into embeddings, stores them in ChromaDB, and retrieves the most relevant pieces when a question is asked. These retrieved chunks (along with page visuals) are then used to generate an informed answer.
+
+## Key Features
+
+PDF Parsing: Converts each page into an image and isolates tables, figures, and text regions.
+
+Chunking + Summarization: Uses LLM-powered reasoning to label and summarize each extracted component.
+
+Vector Retrieval: Stores chunk embeddings in ChromaDB for similarity search.
+
+Contextual Q&A: Answers user queries using retrieved chunks and associated images for improved accuracy.
+
+## Installation
+```
+pip install -r requirements.txt
+```
+Setup Instructions
+1. Configure Google Gemini API
+
+Gemini is used for both parsing and answering questions. Ensure your API credentials are set in your environment before running the pipeline.
+
+2. Parsing Agent
+
+This agent:
+
+Extracts each PDF page as JPEG
+
+Identifies meaningful segments (text blocks, tables, figures)
+
+Generates an LLM-based summary for every segment
+
+Code for this agent: document_parsing_agent.py
+
+3. Retrieval & Q/A Agent
+
+This agent manages:
+
+Embedding each chunk
+
+Storing embeddings in ChromaDB
+
+Retrieving top-matching chunks for any question
+
+Generating a final answer using the retrieved context
+
+Code for this agent: document_rag_agent.py
+
+## How to Run
+
+Step 1: Parse the Document
+
+Run the parsing agent to extract and summarize chunks.
+
+Step 2: Build the Vector Index
+
+Feed the parsed output into the retrieval agent to embed and store in ChromaDB.
+
+Step 3: Ask Questions
+
+Query the system. It will:
+
+Fetch the most relevant chunks
+
+Provide an answer enriched with textual and visual context
+
+Example
+
+See: notebooks/agents_demo.ipynb
+
+## Planned Enhancements
+
+Persistent Vector Storage: Move from in-memory Chroma to long-term options like Pinecone/Weaviate.
+
+Live Document Updates: Enable re-indexing when documents change.
+
+Improved Retrieval: Add hybrid (dense + sparse) search for better accuracy.
+
+More File Types: Expand beyond PDFs to include DOCX, PPTX, etc.
